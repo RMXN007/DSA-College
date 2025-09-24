@@ -25,10 +25,28 @@ node* arr2LL(vector<int> &arr){
 
 void LLprinter(node* head){
     node* temp=head;
-    while(temp->next !=nullptr){
+    while(temp){
         cout<<temp->data<<" ";
         temp=temp->next;
     }
+}
+
+int lengthofLL(node* head){
+    int cnt=0;
+    node* temp=head;
+    while(temp !=nullptr){
+        temp=temp->next;
+        cnt++;
+    }
+    return cnt;
+}
+
+bool searchInLL(node* head, int val){
+    node* temp=head;
+    while(temp !=nullptr){
+        if(temp->data==val) return 1;
+    }
+    return 0;
 }
 
 int main()
@@ -47,4 +65,7 @@ int main()
     node* temp =head;
 
     LLprinter(temp);
+
+    int len=lengthofLL(head);
+    cout<<len<<endl;
 }
