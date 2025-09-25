@@ -110,6 +110,63 @@ node* deleteEl(node* head,int el){
     }
     return head;
 }
+node* InsertAtHead(node* head,int el){
+    return new node(el,head);
+    // return x;
+}
+
+node* InsertAtLast(node* head ,int el){
+    if(head==NULL) return new node(el,head);
+    node* temp=head;
+    while(temp->next != NULL){
+        temp=temp->next;
+    }
+    node* x=new node(el);
+    temp->next=x;
+    return head;
+}
+
+node* InsertAtPosition(node* head,int el,int pos){
+    if(head==NULL){
+        if(pos==1){
+            return new node(el,head);
+        }
+    }
+    if(pos==1){
+        return new node(el,head);
+    }
+    int cnt=0;
+    node* temp=head;
+    while(temp != NULL){
+        cnt++;
+        if(cnt==pos-1){
+            node* x=new node(el,temp->next);
+            temp->next=x;
+            break;
+        }
+        temp=temp->next;
+    }
+    return head;
+}
+
+node* InsertBeforeNumber(node* head,int el,int num){
+    if(head==NULL){
+            return NULL;
+    }
+    if(head->data==num){
+        return new node(el,head);
+    }
+    node* temp=head;
+    while(temp->next != NULL){
+        if(temp->next->data==num){
+            node* x=new node(el,temp->next);
+            temp->next=x;
+            break;
+        }
+        temp=temp->next;
+    }
+    return head;
+}
 
 int main()
 {
@@ -140,9 +197,24 @@ int main()
     head=deleteKth(head,5);
     LLprinter(head);
     cout<<endl;
-    */
     
     head=deleteEl(head,9);
     LLprinter(head);
     cout<<endl;
+    
+    head=InsertAtHead(head,23);
+    LLprinter(head);
+    cout<<endl;
+    
+    head=InsertAtLast(head,23);
+    LLprinter(head);
+    cout<<endl;
+    
+    head=InsertAtPosition(head,23,7);
+    LLprinter(head);
+    cout<<endl;
+    */
+   head=InsertBeforeNumber(head,23,6);
+   LLprinter(head);
+   cout<<endl;
 }
