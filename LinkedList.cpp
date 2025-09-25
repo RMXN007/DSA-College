@@ -49,23 +49,48 @@ bool searchInLL(node* head, int val){
     return 0;
 }
 
+node* deleteHead(node* head){
+    if(head == NULL) return head;
+    node* temp = head;
+    head = head->next;
+    delete temp;
+    return head;
+}
+node* deleteLast(node* head){
+    if(head==NULL) return head;
+    node* temp=head;
+    if(temp->next->next != NULL){
+        temp=temp->next;
+    }
+    temp->next->next=NULL;
+    delete temp;
+    return head;
+}
+
 int main()
 {
     vector<int> arr={12,4,6,9,35};
-    node ram(arr[0],NULL);
-    cout<<ram.data<<endl;
-    cout<<ram.next<<endl;
-
-    node* pw=new node(arr[1],nullptr);
-    cout<<pw<<endl;
-    cout<<pw->data<<endl;
-
     node* head=arr2LL(arr);
-
-    node* temp =head;
-
-    LLprinter(temp);
-
+    LLprinter(head);
+    
     int len=lengthofLL(head);
     cout<<len<<endl;
+    
+    head=deleteHead(head);
+    LLprinter(head);
+    cout<<endl;
+    
+    head=deleteLast(head);
+    LLprinter(head);
+    cout<<endl;
 }
+
+
+
+// node ram(arr[0],NULL);
+//     cout<<ram.data<<endl;
+//     cout<<ram.next<<endl;
+
+//     node* pw=new node(arr[1],nullptr);
+//     cout<<pw<<endl;
+//     cout<<pw->data<<endl;
