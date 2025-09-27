@@ -30,7 +30,7 @@ void print(node* head){
         cout<<temp->data<<" ";
         temp=temp->next;
     }
-    cout<<endl;
+    cout<<"hehehehe"<<endl;
 }
 int Length0fDLL(node* head){
     int cnt=1;
@@ -69,12 +69,12 @@ node* deleteTail(node* head){
     return head;
 }
 node* deleteKthEl(node* head,int k){
-    if(head==NULL){ 
+    if(head==NULL ){ 
         return NULL;
     }
 
     int a=Length0fDLL(head);
-
+    if (k > a || k <= 0) return head;
     if(k==1){
         return deleteHead(head);
     }
@@ -95,7 +95,7 @@ node* deleteKthEl(node* head,int k){
 
     mover->next=nullptr;
     mover->back=nullptr;
-    free(mover);
+    delete mover;
     return head;
 }
 node* deleteElement(node* head,int el){
@@ -105,6 +105,10 @@ node* deleteElement(node* head,int el){
 
     node* temp=head;
     if(head->data==el){
+        if(head->next==nullptr){
+            delete head;
+            return nullptr;
+        }
         head=head->next;
         head->back=nullptr;
 
@@ -115,11 +119,17 @@ node* deleteElement(node* head,int el){
 
     node* mover=head;
     node* prev;
-    while(mover->data!=el){
+    while(mover != nullptr && mover->data!=el){
         prev=mover;
         mover=mover->next;
     }
-    if(mover->data==el){
+
+    if (mover == nullptr) {
+        // element not found
+        return head;
+    }
+
+    if(mover->next==nullptr){
         return deleteTail(head);
     }
     prev->next=mover->next;
@@ -127,11 +137,23 @@ node* deleteElement(node* head,int el){
 
     mover->next=nullptr;
     mover->back=nullptr;
-    free(mover);
+    delete mover;
     return head;
 }
+
+void insertBeforeTail(node* head,int el){
+    node* tail=head;
+    while(tail->next!=nullptr){
+        tail=tail->next;
+    }
+    node* mover=tail->back;
+    node* x=new node(el,tail,mover);
+    mover->next=x;
+    tail->back=x;
+    return;
+}
 int main(){
-    vector<int> arr={12,34,2,5,4};
+    vector<int> arr={12,34,5,6,4};
     node* head=ARR2DLL(arr);
     print(head);
     
@@ -149,8 +171,10 @@ int main(){
     print(head);
     */
    
-   head=deleteElement(head,4);
+   head=deleteElement(head,34);
    print(head);
-
+   
+   insertBeforeTail(head,12);
+   print(head);
     return 0;
 }
