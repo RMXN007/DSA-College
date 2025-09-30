@@ -167,6 +167,59 @@ node* InsertBeforeNumber(node* head,int el,int num){
     }
     return head;
 }
+node* InsertAfterNthElement(node* head,int el,int num){
+    int len=lengthofLL(head);
+    if(num<1 || num>(len+1)) return head;
+    if(head==NULL){
+        if(num==1){
+            return new node(el);
+        }
+        else{
+            
+        }
+    }
+    if(num==len){
+        node* temp=head;
+        while(temp->next!=nullptr){
+            temp=temp->next;
+        }
+        node* x=new node(el);
+        temp->next=x;
+        return head;
+    }
+    node* temp=head;
+    int cnt=1;
+    while(cnt!=num){
+        cnt++;
+        temp=temp->next;
+    }
+    node* x=new node(el,temp->next);
+    temp->next=x;
+    return head;
+}
+node* InsertAfterNumber(node* head,int el,int num){
+    int len=lengthofLL(head);
+    // if(num<1 || num>(len+1)) return head;
+    if(head==NULL){
+        return new node(el);
+    }
+    // if(num==len){
+    //     node* temp=head;
+    //     while(temp->next!=nullptr){
+    //         temp=temp->next;
+    //     }
+    //     node* x=new node(el);
+    //     temp->next=x;
+    //     return head;
+    // }
+    node* temp=head;
+    while(temp->data!=num){
+        temp=temp->next;
+    }
+    node* x=new node(el,temp->next);
+    temp->next=x;
+    return head;
+}
 
 int main()
 {
@@ -215,6 +268,10 @@ int main()
     cout<<endl;
     */
    head=InsertBeforeNumber(head,23,6);
+   LLprinter(head);
+   cout<<endl;
+   
+   head=InsertAfterNumber(head,23,12);
    LLprinter(head);
    cout<<endl;
 }
