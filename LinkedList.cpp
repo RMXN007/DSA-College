@@ -266,12 +266,13 @@ int main()
     head=InsertAtPosition(head,23,7);
     LLprinter(head);
     cout<<endl;
+    head=InsertBeforeNumber(head,23,6);
+    LLprinter(head);
+    cout<<endl;
+    
+    head=InsertAfterNumber(head,23,12);
+    LLprinter(head);
+    cout<<endl;
     */
-   head=InsertBeforeNumber(head,23,6);
-   LLprinter(head);
-   cout<<endl;
    
-   head=InsertAfterNumber(head,23,12);
-   LLprinter(head);
-   cout<<endl;
 }
