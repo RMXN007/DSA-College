@@ -169,11 +169,11 @@ int main(){
     
     head=deleteKthEl(head,5);
     print(head);
+    
+    head=deleteElement(head,34);
+    print(head);
     */
-   
-   head=deleteElement(head,34);
-   print(head);
-   
+    
    insertBeforeTail(head,12);
    print(head);
     return 0;
