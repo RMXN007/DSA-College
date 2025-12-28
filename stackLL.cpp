@@ -14,7 +14,14 @@ public:
 
 class STACK{
 public:
-    
+    node* start=NULL,end=NULL;
+    int size=0;
+
+    void push(int num){
+        if(start==NULL){
+            node* x=new node(num);
+        }
+    }
 };
 
 int main(){

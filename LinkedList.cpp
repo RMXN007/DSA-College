@@ -11,7 +11,7 @@ public:
 
     node(int data) : data(data), next(next=nullptr) {}
 };
-
+node* temp5=NULL;
 node* arr2LL(vector<int> &arr){
     node* head =new node(arr[0]);
     node* mover=head;
